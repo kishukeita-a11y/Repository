@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' https:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-title" content="ブックマーク">
+<title>ブックマーク検索</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+</head>
+<body>
+<form id="lock" hidden>
+  <h1>ブックマーク検索</h1>
+  <label for="pass">合言葉</label>
+  <input id="pass" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false">
+  <button type="submit">開く</button>
+  <p id="lock-message" role="status">Macのアプリの「スマホで見る」に表示されています。一度入れると、このスマホが覚えます。</p>
+</form>
+<div id="app" hidden>
+  <header>
+    <input id="q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" aria-label="ブックマークを検索" placeholder="本文、ユーザー名、メモを検索">
+    <div class="row">
+      <button type="button" id="open-filters" aria-expanded="false" aria-controls="filters">絞り込み</button>
+      <select id="sort" aria-label="並び順">
+        <option value="saved">ブックマーク順</option>
+        <option value="newest">新しい順</option>
+        <option value="oldest">古い順</option>
+        <option value="likes">いいね順</option>
+      </select>
+      <p id="count" role="status"></p>
+    </div>
+    <div id="filters" hidden></div>
+  </header>
+  <main id="results"></main>
+  <button type="button" id="more" hidden>続きを表示</button>
+  <footer><p id="updated"></p><button type="button" id="forget">この端末から合言葉を消す</button></footer>
+</div>
+<p id="message" role="status">読み込んでいます…</p>
+<script src="search.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
