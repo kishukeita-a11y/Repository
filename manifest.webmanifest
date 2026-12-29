@@ -1,0 +1,1 @@
+{"name": "ブックマーク検索", "short_name": "ブックマーク", "lang": "ja", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#f3f5f6", "theme_color": "#f3f5f6", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
